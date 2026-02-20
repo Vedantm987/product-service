@@ -1,0 +1,44 @@
+server:
+  servlet:
+    context-path: /product-api/v1.0
+  port: 8080
+
+spring:
+  application:
+    name: product-service
+
+  datasource:    #Run Using Docker (Recommended) instead of local
+    url: jdbc:postgresql://localhost:5432/postgres # Add your local database config if running locally
+    driver-class-name: org.postgresql.Driver
+    username: postgres  #Enter your username
+    password: <your_password> #Enter your password
+
+  jpa:
+    hibernate:
+      # - Liquibase manages business tables
+      # - Hibernate manages Envers audit tables
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+        # ===== Envers configuration =====
+        envers:
+          audit_table_suffix: _AUD
+          revision_field_name: rev
+          revision_type_field_name: revtype
+
+  liquibase:
+    enabled: true
+    change-log: classpath:/db/changelog/changelog-master.xml
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
